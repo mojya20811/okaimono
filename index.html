@@ -30,12 +30,12 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
-    background: #fff;
+    background: #faf8f4; /* ごく薄い暖色グレー。白いカードが浮き上がる */
     color: var(--gray-900);
     line-height: 1.5;
   }
   button { font-family: inherit; font-size: inherit; cursor: pointer; border: none; background: none; }
-  input, textarea { font-family: inherit; font-size: 16px; }
+  input, textarea { font-family: inherit; font-size: 16px; background: #fff; }
   .container { max-width: 32rem; margin: 0 auto; padding: 0 1rem 8rem; }
   .hidden { display: none !important; }
 
@@ -48,6 +48,7 @@
   .name-card {
     background: #fff; border: 1px solid var(--orange-border); border-radius: 1rem;
     padding: 2rem; width: 100%; max-width: 22rem; text-align: center;
+    box-shadow: 0 8px 24px rgba(180, 120, 60, .10);
   }
   .name-card h1 { font-size: 1.25rem; margin-bottom: .25rem; }
   .name-card p { font-size: .85rem; color: var(--gray-500); margin-bottom: 1.5rem; }
@@ -60,24 +61,29 @@
   /* ---- buttons ---- */
   .btn-primary {
     width: 100%; background: var(--orange); color: #fff; font-weight: bold;
-    border-radius: .75rem; padding: .8rem; transition: background .15s;
+    border-radius: .75rem; padding: .8rem; transition: background .15s, box-shadow .15s, transform .1s;
+    box-shadow: 0 3px 8px rgba(249, 115, 22, .30);
   }
-  .btn-primary:active, .btn-primary:hover { background: var(--orange-dark); }
-  .btn-primary:disabled { background: var(--gray-300); cursor: default; }
+  .btn-primary:hover { background: var(--orange-dark); }
+  .btn-primary:active { background: var(--orange-dark); transform: translateY(1px); box-shadow: 0 1px 3px rgba(249, 115, 22, .30); }
+  .btn-primary:disabled { background: var(--gray-300); cursor: default; box-shadow: none; transform: none; }
 
   /* ---- header ---- */
   header {
-    position: sticky; top: 0; background: #fff; z-index: 10;
-    padding: 1rem 0 .75rem; border-bottom: 1px solid var(--orange-border);
+    position: sticky; top: 0; background: #faf8f4; z-index: 10;
+    padding: 1rem 0 .75rem;
+    box-shadow: 0 6px 12px -10px rgba(120, 80, 40, .35);
   }
   .header-row { display: flex; align-items: center; justify-content: space-between; }
-  .header-row h1 { font-size: 1.1rem; }
+  .header-row h1 { font-size: 1.1rem; display: flex; align-items: center; gap: .5rem; }
+  .logo { width: 1.75rem; height: 1.75rem; border-radius: .4rem; }
   .header-right { display: flex; align-items: center; gap: .5rem; }
   #savingBadge { font-size: .7rem; color: var(--gray-400); }
   #refreshBtn {
     display: flex; align-items: center; gap: .35rem; font-size: .85rem;
-    color: var(--orange-dark); border: 1px solid var(--orange-border);
+    color: var(--orange-dark); border: 1px solid var(--orange-border); background: #fff;
     border-radius: 999px; padding: .5rem 1rem; transition: background .15s;
+    box-shadow: 0 1px 3px rgba(120, 80, 40, .10);
   }
   #refreshBtn:hover { background: var(--orange-pale); }
   #refreshBtn:disabled { opacity: .5; }
@@ -110,8 +116,9 @@
     display: flex; align-items: center; gap: .75rem;
     border: 1px solid var(--gray-200); border-radius: .75rem;
     padding: .75rem; background: #fff; margin-bottom: .5rem;
+    box-shadow: 0 1px 3px rgba(120, 80, 40, .07);
   }
-  li.item.checked { background: var(--orange-pale); border-color: var(--orange-border); }
+  li.item.checked { background: var(--orange-pale); border-color: var(--orange-border); box-shadow: none; }
   .check-btn {
     width: 2rem; height: 2rem; min-width: 2rem; border-radius: 50%;
     border: 2px solid var(--gray-300); background: #fff; color: transparent;
@@ -134,10 +141,11 @@
   .bulk-row { display: flex; gap: .5rem; }
   .bulk-row button {
     flex: 1; border-radius: .75rem; padding: .8rem 0; font-size: .85rem; font-weight: bold; transition: background .15s;
+    background: #fff; box-shadow: 0 1px 3px rgba(120, 80, 40, .08);
   }
   #bulkChecked { border: 1px solid var(--orange-border); color: var(--orange-dark); }
   #bulkChecked:hover { background: var(--orange-pale); }
-  #bulkChecked:disabled { border-color: var(--gray-200); color: var(--gray-300); cursor: default; background: none; }
+  #bulkChecked:disabled { border-color: var(--gray-200); color: var(--gray-300); cursor: default; background: #fff; box-shadow: none; }
   #bulkAll { border: 1px solid var(--gray-300); color: var(--gray-500); }
   #bulkAll:hover { background: var(--gray-100); }
   #confirmBox {
@@ -156,9 +164,10 @@
     background: var(--orange); color: #fff; font-weight: bold;
     border-radius: 999px; padding: 1rem 1.5rem 1rem 1rem;
     display: flex; align-items: center; gap: .35rem;
-    box-shadow: 0 8px 20px rgba(249, 115, 22, .35); transition: background .15s;
+    box-shadow: 0 8px 20px rgba(249, 115, 22, .35); transition: background .15s, transform .1s, box-shadow .15s;
   }
   #fab:hover { background: var(--orange-dark); }
+  #fab:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(249, 115, 22, .35); }
 
   /* ---- bottom sheet ---- */
   #sheetOverlay { position: fixed; inset: 0; z-index: 30; }
@@ -168,6 +177,7 @@
     background: #fff; border-radius: 1rem 1rem 0 0; padding: 1rem;
     max-width: 32rem; margin: 0 auto;
     padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, .15);
   }
   .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
   .sheet-head h2 { font-size: 1rem; }
@@ -191,6 +201,7 @@
 
 <div id="nameScreen" class="hidden">
   <div class="name-card">
+    <img src="icon-192.png" alt="" style="width:4rem;height:4rem;border-radius:1rem;margin-bottom:.5rem;">
     <h1>おかいものリスト</h1>
     <p>はじめに、お名前を入力してください。</p>
     <input id="nameInput" type="text" placeholder="例:モチ">
@@ -202,7 +213,7 @@
   <div class="container">
     <header>
       <div class="header-row">
-        <h1>おかいものリスト</h1>
+        <h1><img src="icon-192.png" alt="" class="logo">おかいものリスト</h1>
         <div class="header-right">
           <span id="savingBadge" class="hidden">保存中…</span>
           <button id="refreshBtn">

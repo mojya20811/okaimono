@@ -2,7 +2,7 @@
 // アプリ本体(画面)をキャッシュし、ホーム画面からの起動を高速化します。
 // データ(GASへの通信)はキャッシュせず、常にネットワークを使います。
 // 注意: index.html などを更新したときは、下の CACHE_NAME の数字を上げてください。
-const CACHE_NAME = "okaimono-v1";
+const CACHE_NAME = "okaimono-v2";
 
 const ASSETS = [
   "./",
